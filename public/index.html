@@ -3,150 +3,481 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flaunt Technologies</title>
-<meta name="description" content="Flaunt Technologies L.L.C-FZ is a Dubai-based software company building social media applications for people who train. Maker of the FLAUNT app.">
+<title>FLAUNT — Gym lifts, set to music</title>
+<meta name="description" content="FLAUNT is the iPhone app for lifters. Film your set with your music still playing, land an AI beat on your biggest rep, check your form on-device, and share your lift anywhere. Free on the App Store.">
+<meta name="theme-color" content="#0B0E24">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://flaunt.ae/">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FLAUNT">
+<meta property="og:title" content="FLAUNT — Gym lifts, set to music">
+<meta property="og:description" content="Film your set with your music still playing, land an AI beat on your biggest rep, check your form, and share your lift anywhere.">
+<meta property="og:url" content="https://flaunt.ae/">
+<meta property="og:image" content="https://flaunt.ae/media/app/studio.webp">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-  /* Layout: one narrow column; a dark cobalt ground with the brand magenta used once, on the wordmark rule and the contact line. */
-  :root {
-    --ground: #0D1030;
-    --ground-top: #141C4A;
-    --ground-bottom: #0B0E24;
-    --card: #1A2250;
-    --raised: #232C63;
-    --ink: #EEF2FF;
-    --ink-2: #A6B0E6;
-    --muted: #6E77B0;
-    --hair: rgba(255,255,255,.12);
-    --magenta: #F5199B;
-    --magenta-top: #FF5CB4;
-    --cyan: #37B4F2;
-    --display: "Fredoka", "Nunito", "Avenir Next", "Segoe UI", sans-serif;
-    --body: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-    color-scheme: dark;
+  :root{
+    --ground:#0B0E24; --ground-top:#141C4A; --ground-bottom:#080A1C;
+    --card:#141A3E; --card-2:#1A2250; --raised:#232C63;
+    --ink:#F2F5FF; --ink-2:#AEB8EC; --muted:#727BB4; --hair:rgba(255,255,255,.10);
+    --magenta:#F5199B; --magenta-top:#FF5CB4; --cyan:#37B4F2; --green:#2FE2AC;
+    --display:"Fredoka","Nunito","Avenir Next","Segoe UI",sans-serif;
+    --body:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+    --max:1120px;
+    color-scheme:dark;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--ground) linear-gradient(180deg, var(--ground-top) 0%, var(--ground) 45%, var(--ground-bottom) 100%) fixed;
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding-block: 36px 48px; padding-inline: 20px; }
-  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .wordmark { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
-  .wordmark b { color: var(--magenta-top); font-weight: 700; }
-  .eyebrow { font-family: var(--body); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
-  .hero { margin-top: 64px; }
-  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1.08; margin: 10px 0 18px; text-wrap: balance; letter-spacing: -.01em; }
-  .lede { font-size: 20px; color: var(--ink-2); max-width: 36em; margin: 0; }
-  .rule { height: 3px; width: 72px; border-radius: 2px; background: linear-gradient(90deg, var(--magenta-top), var(--magenta)); margin: 28px 0 0; }
-  section { margin-top: 56px; }
-  h2 { font-family: var(--display); font-weight: 700; font-size: 26px; margin: 8px 0 14px; letter-spacing: -.005em; }
-  p { margin: 0 0 14px; max-width: 38em; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
-  .tile { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 18px 18px 16px; min-width: 0; }
-  .tile h3 { font-family: var(--display); font-weight: 600; font-size: 18px; margin: 0 0 6px; }
-  .tile p { font-size: 15px; color: var(--ink-2); margin: 0; }
-  .product { background: var(--raised); border: 1px solid var(--hair); border-radius: 20px; padding: 24px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
-  .product .mark { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(160deg, var(--magenta-top), var(--magenta)); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 30px; color: #fff; flex: none; }
-  .product h3 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 2px 0 6px; }
-  .product p { color: var(--ink-2); margin-bottom: 10px; }
-  .status { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ground-bottom); background: var(--cyan); border-radius: 999px; padding: 4px 10px; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; margin: 18px 0 0; font-size: 16px; }
-  dt { color: var(--muted); font-weight: 700; }
-  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-  .contact { font-size: 20px; font-weight: 700; color: var(--magenta-top); letter-spacing: .01em; user-select: all; }
-  footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--hair); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-  a { color: var(--cyan); }
-  a:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 4px; }
-  @media (max-width: 520px) {
-    .product { grid-template-columns: 1fr; }
-    dl { grid-template-columns: 1fr; gap: 2px 0; }
-    dt { margin-top: 10px; }
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{display:block; max-width:100%}
+  .wrap{max-width:var(--max); margin:0 auto; padding-inline:22px}
+  .eyebrow{font-weight:800; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); margin:0 0 10px}
+  h1,h2,h3{font-family:var(--display); letter-spacing:-.01em; text-wrap:balance}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px}
+
+  /* ---------- header ---------- */
+  header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(14px); background:rgba(11,14,36,.72); border-bottom:1px solid transparent; transition:border-color .25s, background .25s}
+  header.scrolled{border-bottom-color:var(--hair); background:rgba(9,11,26,.86)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:18px}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.04em; color:var(--ink); text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(160deg,var(--magenta-top),var(--magenta));display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(245,25,155,.5)}
+  .brand .dot svg{width:15px;height:15px}
+  .nav-links{display:flex; gap:26px; align-items:center}
+  .nav-links a{color:var(--ink-2); font-weight:700; font-size:15px; text-decoration:none}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- buttons / badge ---------- */
+  .appstore{display:inline-flex; align-items:center; gap:11px; background:#000; color:#fff; border:1px solid rgba(255,255,255,.22); border-radius:14px; padding:10px 16px; text-decoration:none; transition:transform .15s, box-shadow .2s}
+  .appstore:hover{transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,0,0,.45); text-decoration:none}
+  .appstore svg{width:26px;height:26px;flex:none}
+  .appstore .t{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+  .appstore .t small{font-size:10px;letter-spacing:.02em;opacity:.9;font-weight:600}
+  .appstore .t b{font-family:var(--display);font-weight:600;font-size:18px}
+  .appstore.sm{padding:8px 13px;border-radius:12px}
+  .appstore.sm svg{width:20px;height:20px}
+  .appstore.sm .t b{font-size:15px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding-top:46px; padding-bottom:40px; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:-20% -10% auto -10%; height:620px; background:
+     radial-gradient(60% 60% at 18% 20%, rgba(245,25,155,.22), transparent 70%),
+     radial-gradient(55% 55% at 85% 10%, rgba(55,180,242,.18), transparent 70%); pointer-events:none; z-index:0}
+  .hero .wrap{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+  .hero h1{font-weight:700; font-size:clamp(38px,6vw,62px); line-height:1.04; margin:6px 0 18px}
+  .hero h1 .pink{background:linear-gradient(90deg,var(--magenta-top),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lede{font-size:clamp(17px,2.2vw,21px); color:var(--ink-2); max-width:30em; margin:0 0 26px}
+  .cta-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .cta-note{font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; margin-top:16px; flex-wrap:wrap}
+  .cta-note .dotsep{width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  @media(max-width:860px){
+    .hero .wrap{grid-template-columns:1fr; text-align:center}
+    .hero .lede{margin-inline:auto}
+    .cta-row{justify-content:center}
+    .cta-note{justify-content:center}
+    .hero-art{margin-top:10px}
   }
+
+  /* ---------- phone frame ---------- */
+  .phone{position:relative; width:300px; aspect-ratio:760/1647; border-radius:40px; background:#06070e; padding:8px; border:1px solid rgba(255,255,255,.09); box-shadow:0 30px 70px -20px rgba(0,0,0,.7), 0 0 0 2px rgba(0,0,0,.4) inset; flex:none}
+  .phone .screen,.phone img{width:100%; height:100%; object-fit:cover; border-radius:33px; display:block; background:var(--ground)}
+  .phone.tilt{transform:rotate(2.2deg)}
+  .hero-art .phone{width:clamp(250px,34vw,330px)}
+  .hero-art .glow{position:absolute; inset:6% 10%; background:radial-gradient(closest-side, rgba(245,25,155,.5), transparent 75%); filter:blur(40px); z-index:-1}
+
+  /* ---------- trust strip ---------- */
+  .trust{border-block:1px solid var(--hair); background:rgba(255,255,255,.015)}
+  .trust .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding-block:22px}
+  .trust .item{display:flex; gap:11px; align-items:center; font-size:14.5px; color:var(--ink-2); font-weight:700}
+  .trust .item svg{width:22px;height:22px;flex:none;color:var(--green)}
+  @media(max-width:760px){.trust .wrap{grid-template-columns:1fr 1fr; gap:16px}}
+
+  /* ---------- feature rows ---------- */
+  section.features{padding-block:30px 10px}
+  .feature{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding-block:52px}
+  .feature .art{display:flex; justify-content:center; position:relative}
+  .feature .art .halo{position:absolute; inset:8% 12%; border-radius:50%; filter:blur(46px); z-index:-1; opacity:.6}
+  .feature.rev .copy{order:2}
+  .feature h2{font-weight:700; font-size:clamp(27px,3.6vw,38px); line-height:1.1; margin:8px 0 14px}
+  .feature p{color:var(--ink-2); font-size:17.5px; max-width:34em; margin:0 0 16px}
+  .ticks{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:10px}
+  .ticks li{display:flex; gap:10px; align-items:flex-start; font-size:15.5px; color:var(--ink); font-weight:600}
+  .ticks svg{width:20px;height:20px;flex:none;color:var(--magenta-top);margin-top:1px}
+  @media(max-width:860px){
+    .feature{grid-template-columns:1fr; gap:26px; padding-block:40px; text-align:center}
+    .feature.rev .copy{order:0}
+    .feature p{margin-inline:auto}
+    .ticks{max-width:22em;margin-inline:auto;text-align:left}
+  }
+
+  /* ---------- feed reconstruction (inside phone) ---------- */
+  .feedscreen{width:100%;height:100%;border-radius:33px;overflow:hidden;position:relative;background:linear-gradient(180deg,#141C4A,#0B0E24);display:flex;flex-direction:column;font-family:var(--body)}
+  .fs-status{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 2px;font-size:13px;font-weight:800;color:#fff}
+  .fs-status .sig{display:flex;gap:5px;align-items:center;opacity:.9}
+  .fs-status .sig i{width:15px;height:11px;border:1.5px solid #fff;border-radius:3px;display:inline-block;position:relative}
+  .fs-status .sig i::after{content:"";position:absolute;inset:2px;background:#fff;border-radius:1px}
+  .fs-head{padding:4px 18px 10px}
+  .fs-title{font-family:var(--display);font-weight:700;font-size:26px;color:#fff;margin:2px 0 10px}
+  .fs-tabs{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;font-weight:800;font-size:13.5px}
+  .fs-tabs span{flex:1;text-align:center;padding:7px 0;border-radius:999px;color:var(--ink-2)}
+  .fs-tabs span.on{background:rgba(255,255,255,.14);color:#fff}
+  .fs-card{flex:1;position:relative;margin:0 12px;border-radius:20px;overflow:hidden}
+  .fs-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .fs-card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 26%,transparent 55%,rgba(0,0,0,.72) 100%)}
+  .fs-user{position:absolute;top:12px;left:12px;display:flex;gap:9px;align-items:center}
+  .fs-user .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#FFD24A,#F5199B);border:2px solid rgba(255,255,255,.8)}
+  .fs-user b{display:block;color:#fff;font-size:14px;font-weight:800;line-height:1.1}
+  .fs-user small{color:rgba(255,255,255,.72);font-size:11px;font-weight:700}
+  .fs-rail{position:absolute;right:10px;bottom:84px;display:flex;flex-direction:column;gap:16px;align-items:center}
+  .fs-rail .a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff}
+  .fs-rail .a svg{width:30px;height:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+  .fs-rail .a span{font-size:11px;font-weight:800}
+  .fs-meta{position:absolute;left:12px;bottom:14px;right:58px;display:flex;flex-direction:column;gap:8px}
+  .fs-tag{align-self:flex-start;background:rgba(10,12,30,.6);border:1px solid rgba(55,180,242,.55);color:#dff2ff;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  .fs-track{align-self:flex-start;display:flex;gap:8px;align-items:center;background:rgba(10,12,30,.55);border-radius:999px;padding:5px 11px 5px 6px;backdrop-filter:blur(4px)}
+  .fs-track .ic{width:26px;height:26px;border-radius:7px;background:linear-gradient(140deg,#37B4F2,#2f7ff2);display:grid;place-items:center}
+  .fs-track .ic svg{width:14px;height:14px;color:#fff}
+  .fs-track .txt{display:flex;flex-direction:column;line-height:1.1}
+  .fs-track b{display:block;color:#fff;font-size:12.5px;font-weight:800;line-height:1.1}
+  .fs-track small{display:block;color:rgba(255,255,255,.7);font-size:10.5px;font-weight:700}
+  .fs-nav{display:flex;justify-content:space-around;align-items:center;padding:12px 10px 16px;border-top:1px solid rgba(255,255,255,.08)}
+  .fs-nav svg{width:24px;height:24px;color:var(--muted)}
+  .fs-nav .active svg{color:var(--cyan)}
+  .fs-nav .cam{width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,var(--magenta-top),var(--magenta));display:grid;place-items:center;box-shadow:0 6px 18px rgba(245,25,155,.5)}
+  .fs-nav .cam svg{width:22px;height:22px;color:#fff}
+
+  /* ---------- how it works ---------- */
+  .how{padding-block:40px 20px}
+  .how .head{text-align:center;max-width:40em;margin:0 auto 36px}
+  .how h2{font-weight:700;font-size:clamp(26px,3.4vw,36px);margin:8px 0 10px}
+  .how .sub{color:var(--ink-2);margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:26px 22px}
+  .step .n{font-family:var(--display);font-weight:700;font-size:14px;color:var(--magenta-top);letter-spacing:.1em}
+  .step .ic{width:46px;height:46px;border-radius:14px;background:var(--raised);display:grid;place-items:center;margin:10px 0 14px}
+  .step .ic svg{width:24px;height:24px;color:var(--cyan)}
+  .step h3{font-weight:600;font-size:20px;margin:0 0 6px}
+  .step p{color:var(--ink-2);font-size:15px;margin:0}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- CTA band ---------- */
+  .cta{position:relative;margin:56px 0 0;padding:66px 0;text-align:center;overflow:hidden}
+  .cta .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+  .cta .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,36,.82),rgba(8,10,28,.92)),radial-gradient(60% 80% at 50% 0%,rgba(245,25,155,.28),transparent 70%)}
+  .cta .wrap{position:relative;z-index:1}
+  .cta h2{font-weight:700;font-size:clamp(28px,4.2vw,44px);line-height:1.08;margin:0 auto 10px;max-width:16em}
+  .cta p{color:var(--ink-2);margin:0 auto 26px;max-width:28em}
+  .cta .cta-note{justify-content:center}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--hair);background:var(--ground-bottom);padding-block:48px 34px;margin-top:4px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:30px}
+  .fbrand .brand{margin-bottom:12px}
+  .fbrand p{color:var(--muted);font-size:14px;max-width:26em;margin:0}
+  footer h4{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  footer ul a{color:var(--ink-2);font-size:14.5px}
+  footer ul a:hover{color:var(--ink)}
+  .company{color:var(--muted);font-size:13px;line-height:1.7}
+  .company b{color:var(--ink-2);font-weight:700}
+  .fbot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px}
+  @media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr;gap:28px}.fbrand{grid-column:1/-1}}
+  @media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="wordmark" href="#">Flaunt <b>Technologies</b></a>
-    <span class="eyebrow">Dubai, UAE</span>
-  </header>
 
-  <div class="hero">
-    <span class="eyebrow">Software company</span>
-    <h1>We build social apps for people who train.</h1>
-    <p class="lede">Flaunt Technologies is a Dubai-based software company. We design, build and run social media applications, starting with FLAUNT, a camera app for the gym.</p>
-    <div class="rule"></div>
+<!-- apple logo + app-store badge template reused via JS-free copy -->
+<header id="top-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="FLAUNT home">
+      <span class="dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+      </span>
+      FLAUNT
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#music">Music</a>
+      <a href="#formcheck">Form Check</a>
+      <a href="#feed">Feed</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="appstore sm" href="https://apps.apple.com/app/id6836722766" aria-label="Download FLAUNT on the App Store">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+      <span class="t"><small>Get it on the</small><b>App Store</b></span>
+    </a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">iPhone · Free · Ages 16+</p>
+      <h1>Your lifts,<br><span class="pink">set to music.</span></h1>
+      <p class="lede">FLAUNT films your set with your own music still playing, lands an AI beat on your biggest rep, and shares the clip anywhere — in under two minutes.</p>
+      <div class="cta-row">
+        <a class="appstore" href="https://apps.apple.com/app/id6836722766" aria-label="Download FLAUNT on the App Store">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          <span class="t"><small>Download on the</small><b>App Store</b></span>
+        </a>
+      </div>
+      <p class="cta-note">Free to download <span class="dotsep"></span> Designed for iPhone <span class="dotsep"></span> No name or phone number to join</p>
+    </div>
+    <div class="hero-art">
+      <span class="glow" aria-hidden="true"></span>
+      <div class="phone tilt">
+        <img src="/media/app/studio.webp" width="760" height="1647" alt="The FLAUNT Create screen: a deadlift clip with the drop landed on the big rep and a track being chosen." fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST ===================== -->
+<div class="trust">
+  <div class="wrap">
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Your music never stops</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg> On-device Form Check</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Private until you post</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free on the App Store</div>
+  </div>
+</div>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="features"><div class="wrap">
+
+  <!-- Film -->
+  <div class="feature reveal" id="film">
+    <div class="copy">
+      <p class="eyebrow">Film</p>
+      <h2>Hit record. Your music keeps&nbsp;playing.</h2>
+      <p>FLAUNT never interrupts your audio. Frame your lift, set a timer if you want hands-free, and capture the set while your own soundtrack keeps going.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Your music plays on — we never take over the speaker</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 3s, 5s or 10s timer for hands-free sets</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Keep the gym sound, or mute it — your call</li>
+      </ul>
+    </div>
+    <div class="art">
+      <span class="halo" style="background:rgba(55,180,242,.4)"></span>
+      <div class="phone"><img src="/media/app/record.webp" width="760" height="1647" loading="lazy" alt="The FLAUNT camera screen reading &quot;Frame your lift&quot; with a note that your music keeps playing."></div>
+    </div>
   </div>
 
-  <section>
-    <span class="eyebrow">What we do</span>
-    <h2>Three licensed activities, one product.</h2>
-    <div class="cols">
-      <div class="tile">
-        <h3>Build</h3>
-        <p>Social media application development and management. We ship native iPhone software and the services behind it.</p>
-      </div>
-      <div class="tile">
-        <h3>Grow</h3>
-        <p>Marketing services via social media. Our apps are made for sharing, so distribution is part of the product.</p>
-      </div>
-      <div class="tile">
-        <h3>Hold</h3>
-        <p>Flaunt Technologies is the holding company for the FLAUNT brand, its software and its intellectual property.</p>
+  <!-- Create / music -->
+  <div class="feature rev reveal" id="music">
+    <div class="copy">
+      <p class="eyebrow">Create</p>
+      <h2>Land the beat on your biggest&nbsp;rep.</h2>
+      <p>Add a track from the in-app library and FLAUNT lands the drop on the moment that matters. Trim the set, tag the lift and the weight, and you're ready to post.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Drag the drop to the exact rep it should hit</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> A library sorted by genre and energy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Every clip tagged with the movement and the weight</li>
+      </ul>
+    </div>
+    <div class="art">
+      <span class="halo" style="background:rgba(245,25,155,.42)"></span>
+      <div class="phone"><img src="/media/app/studio.webp" width="760" height="1647" loading="lazy" alt="The FLAUNT Create screen: trim and land-the-drop controls over a deadlift clip, with a track library below."></div>
+    </div>
+  </div>
+
+  <!-- Form check -->
+  <div class="feature reveal" id="formcheck">
+    <div class="copy">
+      <p class="eyebrow">Form Check</p>
+      <h2>See your form, rep by&nbsp;rep.</h2>
+      <p>On-device joint tracking follows your hips, knees and shoulders. Replay any lift as a 3D avatar from any angle to study the movement. It's observation to help you train — not medical advice.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Runs on your phone — frames stay on-device</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Replay from the front, side or any angle</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> A clear "try this" cue on what to adjust</li>
+      </ul>
+    </div>
+    <div class="art">
+      <span class="halo" style="background:rgba(255,176,32,.33)"></span>
+      <div class="phone"><img src="/media/app/formcheck.webp" width="760" height="1647" loading="lazy" alt="FLAUNT Form Check showing a 3D avatar demonstrating deadlift form with the hips and knees highlighted."></div>
+    </div>
+  </div>
+
+  <!-- Feed (reconstructed) -->
+  <div class="feature rev reveal" id="feed">
+    <div class="copy">
+      <p class="eyebrow">Share</p>
+      <h2>A feed built for people who&nbsp;train.</h2>
+      <p>Post to a feed made for lifters — every clip tagged with the movement and the weight. Follow others, use their track, and share anywhere: Instagram, TikTok, wherever you want.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Follow lifters, like and comment</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Tap "use this track" to film your own</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Share straight to your other apps</li>
+      </ul>
+    </div>
+    <div class="art">
+      <span class="halo" style="background:rgba(55,180,242,.38)"></span>
+      <div class="phone">
+        <div class="feedscreen" role="img" aria-label="The FLAUNT feed showing a deadlift clip from Flaunt_Founder tagged Deadlift 100 kg, set to the track Gym Anthem.">
+          <div class="fs-status"><span>6:10</span><span class="sig">▪▪▪ <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2 0 3.9.8 5.3 2.1l1.1-1.2A9 9 0 0 0 8 .8 9 9 0 0 0 1.6 3.4l1.1 1.2A7.4 7.4 0 0 1 8 2.5zm0 3.2c1.1 0 2.2.4 3 1.2l1.1-1.2A6 6 0 0 0 8 3.9a6 6 0 0 0-4.1 1.8L5 6.9c.8-.8 1.9-1.2 3-1.2zm0 3.1c.6 0 1.1.2 1.5.6L8 11.2 6.5 9.4c.4-.4.9-.6 1.5-.6z"/></svg> <i></i></span></div>
+          <div class="fs-head">
+            <div class="fs-title">Feed</div>
+            <div class="fs-tabs"><span>Following</span><span class="on">New</span></div>
+          </div>
+          <div class="fs-card">
+            <img src="/media/app/feed-clip.webp" width="760" height="1351" loading="lazy" alt="">
+            <div class="shade"></div>
+            <div class="fs-user"><span class="av"></span><span><b>Flaunt_Founder</b><small>2h</small></span></div>
+            <div class="fs-rail">
+              <span class="a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.1 2 4.5 5.5 4.5c2 0 3.3 1.1 4 2.2.7-1.1 2-2.2 4-2.2C17 4.5 18.7 8.1 17 11.7 14.5 16.4 12 21 12 21z"/></svg><span>128</span></span>
+              <span class="a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></svg><span>14</span></span>
+              <span class="a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></span>
+              <span class="a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M19 5 5 19" stroke="#fff" stroke-width="2"/></svg></span>
+            </div>
+            <div class="fs-meta">
+              <span class="fs-tag">Deadlift · 100 kg</span>
+              <span class="fs-track"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="txt"><b>Gym Anthem</b><small>Use this track</small></span></span>
+            </div>
+          </div>
+          <div class="fs-nav">
+            <span class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg></span>
+            <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 1 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section>
-    <span class="eyebrow">Our product</span>
-    <h2>FLAUNT</h2>
-    <div class="product">
-      <div class="mark" aria-hidden="true">F</div>
+</div></section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="how" id="how"><div class="wrap">
+  <div class="head reveal">
+    <p class="eyebrow">How it works</p>
+    <h2>Three taps from the rack to the feed.</h2>
+    <p class="sub">No editing app, no silent clips, no losing the moment. Film, land the beat, share.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="n">STEP 1</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></div>
+      <h3>Film your set</h3>
+      <p>Prop your phone, hit record, and lift — with your own music still playing.</p>
+    </div>
+    <div class="step reveal">
+      <div class="n">STEP 2</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <h3>Land the beat</h3>
+      <p>Pick a track and drop it on your biggest rep. Trim it and tag the weight.</p>
+    </div>
+    <div class="step reveal">
+      <div class="n">STEP 3</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h16v-8"/><path d="M12 16V3M8 7l4-4 4 4"/></svg></div>
+      <h3>Share anywhere</h3>
+      <p>Post to the FLAUNT feed or send it straight to Instagram, TikTok and more.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== CTA BAND ===================== -->
+<section class="cta">
+  <div class="bg" style="background-image:url('/media/app/bg-shoulder.webp')"></div>
+  <div class="wrap reveal">
+    <h2>Make your next set look as good as it feels.</h2>
+    <p>FLAUNT is free on the App Store. Film your first lift tonight.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="appstore" href="https://apps.apple.com/app/id6836722766" aria-label="Download FLAUNT on the App Store">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        <span class="t"><small>Download on the</small><b>App Store</b></span>
+      </a>
+    </div>
+    <p class="cta-note">Free <span class="dotsep"></span> iPhone <span class="dotsep"></span> Ages 16+</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="brand" href="/" aria-label="FLAUNT home">
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg></span>
+          FLAUNT
+        </a>
+        <p>The iPhone app for lifters who want their sets to look as good as they feel.</p>
+      </div>
       <div>
-        <h3>Film your lift. Keep your music. Share in under two minutes.</h3>
-        <p>FLAUNT is an iPhone app for lifters. It records your set while your own music keeps playing, lands an AI soundtrack on the moment that matters, and sends the clip to Instagram, TikTok or anywhere else.</p>
-        <span class="status">In private testing</span>
+        <h4>App</h4>
+        <ul>
+          <li><a href="#music">Music &amp; beats</a></li>
+          <li><a href="#formcheck">Form Check</a></li>
+          <li><a href="#feed">The feed</a></li>
+          <li><a href="https://apps.apple.com/app/id6836722766">Download</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/legal/privacy">Privacy Policy</a></li>
+          <li><a href="/legal/terms">Terms of Service</a></li>
+          <li><a href="/legal/community-guidelines">Community Guidelines</a></li>
+          <li><a href="/legal/form-check-notice">Form Check notice</a></li>
+          <li><a href="/legal/takedown-and-appeals">Takedowns &amp; appeals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p class="company">
+          <b>Flaunt Technologies L.L.C-FZ</b><br>
+          Meydan Grandstand, 6th floor,<br>
+          Meydan Road, Nad Al Sheba,<br>
+          Dubai, United Arab Emirates<br>
+          Licence 2654245.01<br>
+          <a href="mailto:biz@flaunt.ae">biz@flaunt.ae</a>
+        </p>
       </div>
     </div>
-  </section>
+    <div class="fbot">
+      <span>© 2026 Flaunt Technologies L.L.C-FZ. All rights reserved.</span>
+      <span>FLAUNT is for ages 16 and over · Operated from Dubai, UAE</span>
+    </div>
+  </div>
+</footer>
 
-  <section>
-    <span class="eyebrow">Company</span>
-    <h2>Registered details</h2>
-    <dl>
-      <dt>Legal name</dt><dd>Flaunt Technologies L.L.C-FZ</dd>
-      <dt>Company type</dt><dd>Limited Liability Company, Free Zone</dd>
-      <dt>Registrar</dt><dd>Meydan Free Zone, Dubai, United Arab Emirates</dd>
-      <dt>Licence number</dt><dd>2654245.01</dd>
-      <dt>Formation number</dt><dd>2654245</dd>
-      <dt>Formed</dt><dd>25 September 2026</dd>
-      <dt>Registered address</dt><dd>Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, U.A.E.</dd>
-      <dt>Manager</dt><dd>Matthew Pappas</dd>
-    </dl>
-  </section>
-
-  <section>
-    <span class="eyebrow">Contact</span>
-    <h2>Get in touch</h2>
-    <p>For partnerships, press, licensing and anything about the company:</p>
-    <p class="contact">biz@flaunt.ae</p>
-  </section>
-
-  <footer>
-    <span>© 2026 Flaunt Technologies L.L.C-FZ</span>
-    <span>Registered in the Meydan Free Zone, Dubai, UAE · Licence 2654245.01</span>
-  </footer>
-</div>
+<script>
+  // sticky header shadow
+  var h=document.getElementById('top-header');
+  var onScroll=function(){ h.classList.toggle('scrolled', window.scrollY>8); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+  // reveal on scroll
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+</script>
 </body>
 </html>
